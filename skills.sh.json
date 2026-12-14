@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Hunt",
+      "description": "Give your agent a list of hiding places, get a printable treasure hunt.",
+      "skills": ["hunt-md"]
+    }
+  ]
+}

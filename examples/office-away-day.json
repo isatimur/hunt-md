@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/hunt-md/main/schema/hunt-md.schema.json",
+  "title": "Away Day: Find the Missing Minutes",
+  "theme": "office",
+  "ages": "adults",
+  "paper": "letter",
+  "lang": "en",
+  "host": "Priya, Operations",
+  "stops": [
+    {
+      "answer": "printer",
+      "style": "riddle",
+      "clue": "I swallow blank paper and hand back your deadlines."
+    },
+    {
+      "hide": "Taped under the printer by the east window",
+      "answer": "whiteboard",
+      "style": "code",
+      "clue": "Decode the next stop."
+    },
+    {
+      "hide": "Behind the whiteboard in Meeting Room 2",
+      "answer": "stairwell",
+      "style": "scrambled",
+      "clue": "Take the long way down."
+    },
+    {
+      "hide": "On the third step of the stairwell",
+      "answer": "plant",
+      "style": "map",
+      "clue": "Start at the lift doors.",
+      "steps": ["W4", "S2", "W1"]
+    },
+    {
+      "hide": "Under the plant on the reception desk",
+      "answer": "locker",
+      "style": "riddle",
+      "clue": "You rent me for a day, and I never leave the building."
+    }
+  ],
+  "prize": {
+    "line": "Team lunch on Friday, chosen by whoever finishes first.",
+    "hide": "Inside locker 12 in the bike store"
+  },
+  "teams": ["Design", "Support", "Platform"]
+}

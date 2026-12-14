@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hunt social preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Patrick+Hand&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #fff; color: #141414; font-family: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif; position: relative; }
+  .copy { position: absolute; left: 70px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 20px; z-index: 3; }
+  .name { font-weight: 800; font-size: 56px; line-height: 1; border-bottom: 9px solid #ffd21f; width: max-content; padding-bottom: 2px; }
+  h1 { font-weight: 800; font-size: 88px; line-height: .96; letter-spacing: -.015em; }
+  .brush { display: inline-block; width: max-content; background: #12b3a8; color: #fff; font-weight: 700; font-size: 38px; line-height: 1.1; padding: 10px 30px 12px 24px; transform: rotate(-1.2deg); clip-path: polygon(0 12%, 3% 0, 12% 8%, 24% 0, 40% 7%, 58% 0, 75% 6%, 90% 0, 98% 8%, 100% 40%, 97% 70%, 100% 92%, 88% 100%, 70% 94%, 52% 100%, 30% 95%, 14% 100%, 4% 92%, 0 78%, 3% 45%); }
+  .pitch { font-size: 27px; line-height: 1.25; color: #4a4a42; max-width: 560px; }
+  .table { position: absolute; left: 640px; right: 0; top: 0; bottom: 0; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(#cfe7e0 0, #b9dcc9 30%, #a8c985 40%); overflow: hidden; }
+  .cloth { position: absolute; left: -20%; right: -20%; top: 36%; bottom: -60%; transform-origin: 50% 0; transform: perspective(700px) rotateX(34deg); background-color: #fffbe8; background-image: linear-gradient(90deg, rgba(255,196,0,.62) 50%, transparent 50%), linear-gradient(rgba(255,196,0,.62) 50%, transparent 50%); background-size: 70px 70px; }
+  .flags { position: absolute; left: 0; right: 0; top: 40px; height: 90px; display: flex; justify-content: space-around; transform: rotate(3deg); }
+  .flags i { width: 56px; background: #ffd21f; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .flags i:nth-child(even) { background: #12b3a8; }
+  .tent { position: absolute; width: 270px; border-radius: 12px; filter: drop-shadow(0 14px 10px rgba(80,50,0,.35)); }
+  .a { left: 120px; top: 150px; transform: rotate(-7deg); }
+  .b { left: 330px; top: 250px; transform: rotate(3deg); z-index: 2; }
+  .c { left: 240px; top: 395px; transform: rotate(-3deg); z-index: 3; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">hunt</div>
+    <h1>Make treasure hunts in one command</h1>
+    <div class="brush">Create. Print. Hide. Hunt.</div>
+    <p class="pitch">Give your agent a list of hiding places, get a printable treasure hunt.</p>
+  </div>
+  <div class="table">
+    <div class="cloth"></div>
+    <div class="flags"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="tent a" src="../../site/shots/tent-2.png" alt="">
+    <img class="tent b" src="../../site/shots/tent-4.png" alt="">
+    <img class="tent c" src="../../site/shots/tent-1.png" alt="">
+  </div>
+</body>
+</html>

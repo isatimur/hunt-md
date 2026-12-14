@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Stocking Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&amp;family=Nunito+Sans:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dedcd6;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14mm;padding:12mm 4mm}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font-body);
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.18);overflow-wrap:anywhere;break-after:page}
+.sheet:last-child{break-after:auto}
+.fitbox{overflow:hidden}
+.sheet-note{position:absolute;left:12mm;right:12mm;bottom:5mm;font-size:2.7mm;text-align:center;color:var(--muted);letter-spacing:.02em}
+
+/* Clue cards: four fold-and-hide tent cards a sheet. */
+.cards{padding:12mm 12mm 16mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6mm}
+.tent{position:relative;display:grid;grid-template-rows:1fr 1fr;background:var(--card);overflow:hidden;min-height:0}
+.tent-back{position:relative;min-height:0;overflow:hidden}
+.back-in{width:100%;height:100%;transform:rotate(180deg);padding:5mm 6mm;display:flex;flex-direction:column;justify-content:center;gap:1.6mm}
+.back-label{font-size:2.9mm;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.back-hide{font-size:6mm;line-height:1.2;font-family:var(--font-head)}
+.back-meta{font-size:3mm;color:var(--muted);line-height:1.35}
+.tent-face{position:relative;min-height:0;display:flex;flex-direction:column;padding:4.2mm 6mm 4.8mm;border-top:.35mm dashed var(--ink)}
+.face-top{flex:none;display:flex;align-items:center;gap:3mm}
+.badge{flex:none;width:10.5mm;height:10.5mm;display:grid;place-items:center;font-family:var(--font-head);font-size:6mm;line-height:1}
+.tag{font-size:3mm;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.face-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.6mm;padding-top:1.6mm;
+  font-size:calc(var(--s,1) * var(--age,1) * 6mm);line-height:1.22}
+.clue{font-family:var(--font-hand)}
+.clue.small{font-size:.78em}
+.rebus{display:flex;flex-wrap:wrap;align-items:center;gap:.3em}
+.tile{display:inline-block;min-width:1.7em;padding:.22em .45em;text-align:center;font-family:var(--font-head);font-size:.95em;line-height:1.1;border:.4mm solid var(--ink);background:var(--tile)}
+.plus{font-family:var(--font-head);font-size:1.1em}
+.words{display:flex;flex-direction:column;gap:.3em}
+.word{display:flex;flex-wrap:nowrap;gap:.14em}
+.word .tile{min-width:1.2em;padding:.12em .14em;font-size:.84em}
+.codeline{white-space:nowrap;font-family:var(--font-head);font-size:1em;letter-spacing:.04em;line-height:1.2}
+.key{font-size:.5em;color:var(--muted);line-height:1.3}
+.map{display:block;width:100%;height:calc(var(--s,1) * 22mm)}
+.map-steps{font-size:.58em;letter-spacing:.08em;color:var(--muted)}
+
+/* Host sheet */
+.host,.score,.cert{padding:13mm 14mm 12mm;display:flex;flex-direction:column}
+.page-kicker{font-size:3.1mm;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.page-title{font-family:var(--font-head);font-size:10.5mm;line-height:1.05;margin-top:1.5mm}
+.page-meta{font-size:3.4mm;color:var(--muted);margin-top:2mm}
+.host-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:5mm;margin-top:5mm}
+.route{font-size:calc(var(--s,1) * 4.1mm);line-height:1.28}
+.route-row{display:grid;grid-template-columns:8.5mm minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.8fr);gap:3mm;align-items:start;padding:2.6mm 0;border-bottom:.25mm solid var(--line)}
+.route-head{font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:0}
+.rnum{width:6.6mm;height:6.6mm;display:grid;place-items:center;font-family:var(--font-head);font-size:1.05em;background:var(--accent);color:var(--on-accent)}
+.rstyle{display:block;font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ranswer{font-weight:700}
+.waits{font-size:.84em;opacity:.9}
+.route-prize{background:var(--accent2);color:var(--on-accent2);padding:2.2mm 3mm;margin-top:2mm;font-size:1.04em}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 6mm;font-size:3.3mm;padding:3.4mm 4mm;border:.4mm solid var(--ink)}
+.checklist h3{grid-column:1/-1;font-family:var(--font-head);font-size:4.2mm;font-weight:inherit}
+.checklist li{list-style:none;display:flex;gap:2mm;align-items:baseline}
+.checklist li::before{content:"";flex:none;width:3.2mm;height:3.2mm;border:.4mm solid var(--ink);transform:translateY(.4mm)}
+
+/* Score card */
+.score-table{margin-top:6mm;flex:1 1 auto;min-height:0;display:grid;align-content:start;font-size:calc(var(--s,1) * 3.8mm)}
+.score-row{display:grid;grid-template-columns:12mm minmax(0,1fr) repeat(var(--teams),minmax(0,.55fr));align-items:center;min-height:11.5mm;border-bottom:.3mm solid var(--line)}
+.score-row>*{padding:0 2mm}
+.score-head{font-family:var(--font-head);min-height:13mm;border-bottom:.6mm solid var(--ink)}
+.score-row .cell{height:7mm;border:.35mm solid var(--ink);margin:0 2mm}
+.score-total{min-height:16mm;font-family:var(--font-head)}
+.score-total .cell{height:11mm}
+
+/* Certificate */
+.cert{align-items:center;justify-content:center;text-align:center;gap:6mm}
+.cert-kicker{font-size:4mm;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.cert-title{font-family:var(--font-head);font-size:19mm;line-height:1;max-width:160mm}
+.cert-for{font-size:4.2mm;color:var(--muted)}
+.cert-line{width:130mm;border-bottom:.5mm solid var(--ink);height:12mm}
+.cert-name{font-family:var(--font-hand);font-size:5mm}
+.cert-prize{font-family:var(--font-head);font-size:8mm;line-height:1.15;max-width:150mm}
+.cert-hunt{font-size:4.6mm;max-width:150mm}
+.cert-sign{display:flex;gap:16mm;margin-top:8mm}
+.cert-sign div{width:58mm;border-top:.4mm solid var(--ink);padding-top:1.6mm;font-size:3.2mm;color:var(--muted)}
+
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview .sheet{zoom:.46}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{margin:0;background:none}
+  body{display:block;padding:0;min-height:0}
+  .sheet{box-shadow:none;height:calc(var(--ph) - .2mm)}
+}
+
+.theme-outdoor{--ink:#1f2f26;--paper:#f4ecd6;--card:#fbf6e6;--tile:#e3efd8;--accent:#d8682a;--on-accent:#ffffff;--accent2:#24493a;--on-accent2:#f4ecd6;--muted:#5d6a58;--line:#d6cba8;
+  --font-head:"Bitter","Rockwell",Georgia,serif;--font-body:"Nunito Sans",system-ui,sans-serif;--font-hand:"Kalam","Segoe Print",cursive}
+.theme-outdoor.cards{background-color:#f4ecd6;background-image:radial-gradient(rgba(36,73,58,.1) .35mm,transparent .4mm);background-size:4mm 4mm}
+.theme-outdoor .tent{border:.8mm solid #24493a;border-radius:2mm;outline:.35mm dashed #24493a;outline-offset:-2.2mm}
+.theme-outdoor .tent-back{background:#24493a;color:#f4ecd6}
+.theme-outdoor .back-label{color:#f6b684;font-weight:700}
+.theme-outdoor .back-hide{font-weight:800;color:#fff}
+.theme-outdoor .back-meta{color:#cfe0c8}
+.theme-outdoor .tent-face{border-top:.5mm dashed #24493a;background:#fbf6e6}
+.theme-outdoor .badge{background:#24493a;color:#f4ecd6;font-weight:800;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);width:11.5mm;height:11.5mm}
+.theme-outdoor .tag{color:#d8682a;font-weight:700;letter-spacing:.14em}
+.theme-outdoor .clue{font-size:.94em;line-height:1.28}
+.theme-outdoor .tile{border-radius:1mm;border-color:#24493a;font-weight:800}
+.theme-outdoor .map-grid{fill:#b9c5a8}
+.theme-outdoor .map-path{stroke:#d8682a;stroke-width:1.5;stroke-dasharray:4 2.4}
+.theme-outdoor .map-start{fill:#24493a}
+.theme-outdoor .map-x{stroke:#b3261e;stroke-width:2.3}
+.theme-outdoor .page-title{font-weight:800;font-size:10mm;color:#24493a}
+.theme-outdoor .page-kicker{font-weight:700;color:#d8682a}
+.theme-outdoor .rnum{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);width:7.4mm;height:7.4mm;background:#24493a}
+.theme-outdoor .route-prize{border-radius:1.5mm}
+.theme-outdoor .checklist{border-radius:2mm;border:.6mm solid #24493a;outline:.3mm dashed #24493a;outline-offset:-1.6mm;background:#fbf6e6}
+.theme-outdoor.host,.theme-outdoor.score{border-top:4mm solid #24493a;border-bottom:1.6mm solid #d8682a}
+.theme-outdoor.cert{border:3mm solid #24493a;box-shadow:inset 0 0 0 1.4mm #f4ecd6,inset 0 0 0 1.9mm #d8682a}
+.theme-outdoor .cert-title{font-weight:800;color:#24493a}
+.theme-outdoor .cert-prize{color:#d8682a}
+
+</style>
+</head>
+<body>
+<section class="sheet cards theme-outdoor">
+<section class="tent" style="--age:1.2">
+<div class="tent-back"><div class="back-in"><p class="back-label">Hide this card</p><p class="back-hide" dir="auto">Hand this card to the players at the start</p><p class="back-meta">Card 1 of 5 · leads to card 2<br>Fold on the dashed line so the clue faces out.</p></div></div>
+<div class="tent-face"><div class="face-top"><span class="badge">1</span><span class="tag">Riddle</span></div>
+<div class="face-main fitbox"><p class="clue" dir="auto">I stand in the corner with lights on my branches.</p></div></div>
+</section>
+<section class="tent" style="--age:1.2">
+<div class="tent-back"><div class="back-in"><p class="back-label">Hide this card</p><p class="back-hide" dir="auto">Under the Christmas tree</p><p class="back-meta">Card 2 of 5 · leads to card 3<br>Fold on the dashed line so the clue faces out.</p></div></div>
+<div class="tent-face"><div class="face-top"><span class="badge">2</span><span class="tag">Rhyme</span></div>
+<div class="face-main fitbox"><p class="clue" dir="auto">Up we go, one, two, three,<br>Climb up high and look for me.</p></div></div>
+</section>
+<section class="tent" style="--age:1.2">
+<div class="tent-back"><div class="back-in"><p class="back-label">Hide this card</p><p class="back-hide" dir="auto">On the bottom of the stairs</p><p class="back-meta">Card 3 of 5 · leads to card 4<br>Fold on the dashed line so the clue faces out.</p></div></div>
+<div class="tent-face"><div class="face-top"><span class="badge">3</span><span class="tag">Picture words</span></div>
+<div class="face-main fitbox"><div class="rebus" dir="auto"><span class="tile">snow</span><span class="plus">+</span><span class="tile">man</span></div></div></div>
+</section>
+<section class="tent" style="--age:1.2">
+<div class="tent-back"><div class="back-in"><p class="back-label">Hide this card</p><p class="back-hide" dir="auto">Next to the snowman by the door</p><p class="back-meta">Card 4 of 5 · leads to card 5<br>Fold on the dashed line so the clue faces out.</p></div></div>
+<div class="tent-face"><div class="face-top"><span class="badge">4</span><span class="tag">Riddle</span></div>
+<div class="face-main fitbox"><p class="clue" dir="auto">Where do the cards stand in a row, over the warm fire?</p></div></div>
+</section>
+<p class="sheet-note">Cut along the outer edge. Fold on the dashed line. Hide each card where its back says.</p>
+</section>
+<section class="sheet cards theme-outdoor">
+<section class="tent" style="--age:1.2">
+<div class="tent-back"><div class="back-in"><p class="back-label">Hide this card</p><p class="back-hide" dir="auto">On the mantelpiece</p><p class="back-meta">Card 5 of 5 · leads to the prize<br>Fold on the dashed line so the clue faces out.</p></div></div>
+<div class="tent-face"><div class="face-top"><span class="badge">5</span><span class="tag">Picture words</span></div>
+<div class="face-main fitbox"><div class="rebus" dir="auto"><span class="tile">stock</span><span class="plus">+</span><span class="tile">ing</span></div></div></div>
+</section>
+<p class="sheet-note">Cut along the outer edge. Fold on the dashed line. Hide each card where its back says.</p>
+</section>
+<section class="sheet host theme-outdoor">
+<p class="page-kicker">Host sheet</p>
+<h1 class="page-title" dir="auto">The Great Stocking Search</h1>
+<p class="page-meta">Ages 4-6 · 5 cards · Host: Grandpa Ivo</p>
+<div class="host-grid">
+<div class="route fitbox"><div class="route-row route-head"><span>No.</span><span>Hide the card at</span><span>Clue on the card</span><span>Answer</span></div>
+<div class="route-row"><span class="rnum">1</span><div dir="auto">Hand this card to the players at the start<span class="rstyle">Riddle</span></div><div dir="auto">I stand in the corner with lights on my branches.</div><div class="ranswer" dir="auto">tree</div></div>
+<div class="route-row"><span class="rnum">2</span><div dir="auto">Under the Christmas tree<span class="rstyle">Rhyme</span></div><div dir="auto">Up we go, one, two, three, / Climb up high and look for me.</div><div class="ranswer" dir="auto">stairs</div></div>
+<div class="route-row"><span class="rnum">3</span><div dir="auto">On the bottom of the stairs<span class="rstyle">Picture words</span></div><div dir="auto">snow + man</div><div class="ranswer" dir="auto">snowman</div></div>
+<div class="route-row"><span class="rnum">4</span><div dir="auto">Next to the snowman by the door<span class="rstyle">Riddle</span></div><div dir="auto">Where do the cards stand in a row, over the warm fire?</div><div class="ranswer" dir="auto">mantel</div></div>
+<div class="route-row"><span class="rnum">5</span><div dir="auto">On the mantelpiece<span class="rstyle">Picture words</span></div><div dir="auto">stock + ing</div><div class="ranswer" dir="auto">stocking</div></div>
+<p class="route-prize" dir="auto"><b>Prize:</b> Hot cocoa with marshmallows, and the first present of the day.<br><span class="waits">Waits: Inside the big red stocking</span></p></div>
+<div class="checklist"><h3>Before you start</h3>
+<ul style="display:contents"><li>Print the cards and cut them out</li><li>Fold each card on its dashed line</li><li>Hide the cards in this order</li><li>Give card 1 to the players</li><li>Keep an eye on progress</li><li>Reveal the prize</li></ul></div>
+</div>
+</section>
+<section class="sheet cert theme-outdoor">
+<p class="cert-kicker">Hunt complete</p>
+<h1 class="cert-title" dir="auto">The Great Stocking Search</h1>
+<p class="cert-for">This certificate goes to</p>
+<div class="cert-line"></div>
+<p class="cert-hunt">for finding every clue and reaching the prize.</p>
+<p class="cert-prize" dir="auto">Hot cocoa with marshmallows, and the first present of the day.</p>
+<div class="cert-sign"><div>Date</div><div dir="auto">Grandpa Ivo</div></div>
+</section>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.fitbox').forEach(function(b){var s=1;b.style.setProperty('--s','1');function over(){return b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1}while(over()&&s>0.5){s=Math.round((s-0.03)*100)/100;b.style.setProperty('--s',String(s));}b.setAttribute('data-scale',String(s));if(over())bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

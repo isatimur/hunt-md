@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/hunt-md/main/schema/hunt-md.schema.json",
+  "title": "The Great Stocking Search",
+  "theme": "holiday",
+  "ages": "4-6",
+  "paper": "a4",
+  "lang": "en",
+  "host": "Grandpa Ivo",
+  "stops": [
+    {
+      "answer": "tree",
+      "style": "riddle",
+      "clue": "I stand in the corner with lights on my branches."
+    },
+    {
+      "hide": "Under the Christmas tree",
+      "answer": "stairs",
+      "style": "rhyme",
+      "clue": "Up we go, one, two, three,\nClimb up high and look for me."
+    },
+    {
+      "hide": "On the bottom of the stairs",
+      "answer": "snowman",
+      "style": "picture-word",
+      "clue": "snow + man"
+    },
+    {
+      "hide": "Next to the snowman by the door",
+      "answer": "mantel",
+      "style": "riddle",
+      "clue": "Where do the cards stand in a row, over the warm fire?"
+    },
+    {
+      "hide": "On the mantelpiece",
+      "answer": "stocking",
+      "style": "picture-word",
+      "clue": "stock + ing"
+    }
+  ],
+  "prize": {
+    "line": "Hot cocoa with marshmallows, and the first present of the day.",
+    "hide": "Inside the big red stocking"
+  }
+}

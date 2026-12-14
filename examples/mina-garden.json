@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/hunt-md/main/schema/hunt-md.schema.json",
+  "title": "Mina's Garden Treasure Hunt",
+  "theme": "birthday",
+  "ages": "7-9",
+  "paper": "a4",
+  "lang": "en",
+  "host": "Aunt Odile",
+  "stops": [
+    {
+      "answer": "shoe rack",
+      "style": "riddle",
+      "clue": "Start where shoes go to rest at the end of the day."
+    },
+    {
+      "hide": "On the shoe rack by the front door",
+      "answer": "fridge",
+      "style": "rhyme",
+      "clue": "Cold as snow and full of treats,\nOpen me for chilly eats."
+    },
+    {
+      "hide": "Taped inside the fridge door",
+      "answer": "flowerpot",
+      "style": "scrambled",
+      "clue": "Where do the green things grow?"
+    },
+    {
+      "hide": "Under the flowerpot on the porch",
+      "answer": "armchair",
+      "style": "picture-word",
+      "clue": "arm + chair"
+    },
+    {
+      "hide": "Between the armchair cushions",
+      "answer": "bookshelf",
+      "style": "code",
+      "clue": "Crack the code."
+    },
+    {
+      "hide": "Behind the books on the bookshelf in the lounge",
+      "answer": "shed",
+      "style": "map",
+      "clue": "Start at the back door.",
+      "steps": ["N3", "E2", "S1"]
+    }
+  ],
+  "prize": {
+    "line": "A golden chocolate coin for every player, and the first slice of cake.",
+    "hide": "In the garden shed, behind the bikes"
+  },
+  "teams": ["Red team", "Blue team"]
+}

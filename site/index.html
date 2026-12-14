@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunt · Give your agent a list of hiding places, get a printable treasure hunt.</title>
+<meta name="description" content="Give your agent a list of hiding places, get a printable treasure hunt. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/hunt-md/">
+<meta name="theme-color" content="#ffd21f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hunt">
+<meta property="og:description" content="Give your agent a list of hiding places, get a printable treasure hunt.">
+<meta property="og:url" content="https://isatimur.github.io/hunt-md/">
+<meta property="og:image" content="https://isatimur.github.io/hunt-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Hunt: Give your agent a list of hiding places, get a printable treasure hunt.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Patrick+Hand&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-row">
+    <a class="logo" href="./" aria-label="Hunt home">
+      <span class="logo-word">hunt</span>
+      <svg class="logo-sparks" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 L14 20 M18 18 L20 7 M28 17 L36 11" fill="none" stroke="#ffd21f" stroke-width="4.5" stroke-linecap="round"/></svg>
+      <svg class="logo-swoosh" viewBox="0 0 120 12" aria-hidden="true" preserveAspectRatio="none"><path d="M3 8 C 30 3, 70 3, 117 6" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/></svg>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li class="nav-hide"><a href="#how">How it works</a></li>
+        <li><a href="https://github.com/isatimur/hunt-md">GitHub</a></li>
+        <li class="nav-sm-hide"><a href="#examples">Examples</a></li>
+        <li><a class="btn btn-sm" href="#install">Get started</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Open-source agent skill + zero-dependency CLI</p>
+      <h1 id="hero-title">Make treasure hunts in one command
+        <svg class="h1-sparks" viewBox="0 0 60 70" aria-hidden="true"><path d="M8 20 L38 8 M14 36 L50 34 M12 54 L38 66" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/></svg>
+      </h1>
+      <p class="brush"><span>Create. Print. Hide. Hunt.</span></p>
+      <p class="lede">Give your agent a list of hiding places, get a printable treasure hunt: clue cards, a host sheet, a score card and a certificate.</p>
+      <div class="cta">
+        <a class="btn btn-lg" href="#install">Get started <span aria-hidden="true">→</span></a>
+        <a class="btn btn-lg btn-line" href="https://github.com/isatimur/hunt-md">GitHub</a>
+      </div>
+    </div>
+
+    <div class="scene" aria-label="Real clue cards, a host sheet and a certificate from the engine, on a party table">
+      <div class="scene-leaves" aria-hidden="true"></div>
+      <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="honey" aria-hidden="true"></div>
+      <div class="cup cup-a" aria-hidden="true"></div>
+      <div class="cup cup-b" aria-hidden="true"></div>
+      <div class="table" aria-hidden="true"></div>
+      <figure class="tent t4"><img src="shots/tent-4.png" width="506" height="371" alt="Card 4, a picture-words clue: arm plus chair"></figure>
+      <figure class="tent t3"><img src="shots/tent-3.png" width="506" height="371" alt="Card 3, an unscramble clue: the letters of flowerpot in tiles"></figure>
+      <figure class="tent t2"><img src="shots/tent-2.png" width="506" height="371" alt="Card 2, a rhyme clue about the fridge"></figure>
+      <figure class="tent t1"><img src="shots/tent-1.png" width="506" height="371" alt="Card 1, a riddle clue: start where shoes go to rest at the end of the day"></figure>
+      <a class="paper host" href="examples/mina-garden-birthday.html"><img src="shots/host.jpg" width="1191" height="1684" alt="The host sheet: the full route with hiding places, clues and answers, and a checklist"></a>
+      <a class="paper cert" href="examples/mina-garden-birthday.html"><img src="shots/cert.jpg" width="1191" height="1684" alt="The finish certificate with the hunt title and the prize line"></a>
+      <span class="dot d1" aria-hidden="true"></span><span class="dot d2" aria-hidden="true"></span><span class="dot d3" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">Three steps. Your agent does them.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3>Give it the hiding places</h3>
+          <p>Say where each card hides, what the answer is and how the clue should read. A riddle, a rhyme, a picture-word, a scrambled word, a number code or a map snippet.</p>
+          <pre><code>{ "hide": "Taped inside the fridge door",
+  "answer": "flowerpot",
+  "style": "scrambled" }</code></pre>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>It checks the chain</h3>
+          <p>Every card must point to the next hiding place. No stop twice, no orphan stop. Scrambled words and number codes decode back to the answer.</p>
+          <pre><code>ok: hunt.json is valid
+stop 3: the answer "garden" does
+not appear in the next hiding place</code></pre>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>Print, fold, hide</h3>
+          <p>One HTML file. Four fold-and-hide cards a sheet, a host sheet with the route and the answers, an optional team score card and a finish certificate.</p>
+          <pre><code>npx github:isatimur/hunt-md render hunt.json
+wrote hunt.html: 5 pages</code></pre>
+        </li>
+      </ol>
+      <p class="rule-line">The engine writes no clues. Every riddle, place and prize is yours.</p>
+    </div>
+  </section>
+
+  <section id="themes" class="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes, five different looks</h2>
+      <p class="section-lede">Every image is real output from the engine: the first sheet of clue cards. Open one to see the whole hunt.</p>
+      <div class="theme-grid">
+        <figure>
+          <a href="examples/mina-garden-birthday.html"><img src="shots/birthday.jpg" width="1191" height="1684" loading="lazy" alt="Birthday theme: yellow gingham, teal card backs, chunky rounded type"></a>
+          <figcaption><b>birthday</b> Gingham, teal and sun yellow.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/office-away-day-office.html"><img src="shots/office.jpg" width="1191" height="1684" loading="lazy" alt="Office theme: blueprint grid, navy ink, square stamped badges"></a>
+          <figcaption><b>office</b> Blueprint grid and a case-file stamp.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/larch-wood-trail-outdoor.html"><img src="shots/outdoor.jpg" width="1191" height="1684" loading="lazy" alt="Outdoor theme: forest green, hexagon trail markers, stitched edges"></a>
+          <figcaption><b>outdoor</b> Trail markers and forest green.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/stocking-search-holiday.html"><img src="shots/holiday.jpg" width="1191" height="1684" loading="lazy" alt="Holiday theme: ivory paper, berry red, gold ornament badges"></a>
+          <figcaption><b>holiday</b> Ivory, berry red and gold.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/captain-juno-pirate.html"><img src="shots/pirate.jpg" width="1191" height="1684" loading="lazy" alt="Pirate theme: burnt parchment, blackletter numbers, wax red"></a>
+          <figcaption><b>pirate</b> Burnt parchment and wax red.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="prints" aria-labelledby="prints-title">
+    <div class="wrap prints-grid">
+      <div>
+        <h2 id="prints-title">What comes off the printer</h2>
+        <ul class="ticks">
+          <li><b>Clue cards.</b> Fold on the dashed line. The face shows the clue. The back says where to hide the card.</li>
+          <li><b>Host sheet.</b> The whole route: where each card hides, what it says and what the answer is.</li>
+          <li><b>Team score card.</b> Add team names and get a tick grid. Left out when you name no teams.</li>
+          <li><b>Finish certificate.</b> The title, the prize line and room for the winner's name.</li>
+        </ul>
+      </div>
+      <div class="prints-art">
+        <img src="shots/score.jpg" width="1191" height="1684" loading="lazy" alt="The team score card: a grid with one row for each stop and one column for each team">
+        <img src="shots/host.jpg" width="1191" height="1684" loading="lazy" alt="The host sheet with the full route, the answers and the prize">
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install-sec" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/hunt-md
+/plugin install hunt-md@hunt-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/hunt-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/hunt-md render hunt.json --out hunt.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Add Playwright only if you want <code>pdf</code>.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Five invented hunts. Each opens as the printable page itself.</p>
+      <ul class="example-list">
+        <li><a href="examples/mina-garden-birthday.html"><b>Mina's Garden Treasure Hunt</b><span>birthday · ages 7-9 · 6 cards · all six clue styles</span></a></li>
+        <li><a href="examples/office-away-day-office.html"><b>Away Day: Find the Missing Minutes</b><span>office · adults · 5 cards · three teams</span></a></li>
+        <li><a href="examples/larch-wood-trail-outdoor.html"><b>Larch Wood Trail Hunt</b><span>outdoor · ages 10-12 · 7 cards · two sheets of cards</span></a></li>
+        <li><a href="examples/stocking-search-holiday.html"><b>The Great Stocking Search</b><span>holiday · ages 4-6 · 5 cards · big print</span></a></li>
+        <li><a href="examples/captain-juno-pirate.html"><b>Captain Juno's Lost Treasure</b><span>pirate · ages 7-9 · 6 cards · two crews</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="foot-logo">hunt</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/hunt-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

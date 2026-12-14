@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "hunt-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent a list of hiding places, get a printable treasure hunt. Install via /plugin marketplace add isatimur/hunt-md or npx skills add isatimur/hunt-md.",
+  "plugins": [
+    {
+      "name": "hunt-md",
+      "source": "./",
+      "description": "hunt-md skill: rough notes → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/hunt-md/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/hunt-md/main/schema/hunt-md.schema.json",
+  "title": "Captain Juno's Lost Treasure",
+  "theme": "pirate",
+  "ages": "7-9",
+  "paper": "a4",
+  "lang": "en",
+  "host": "Captain Juno",
+  "stops": [
+    {
+      "answer": "anchor",
+      "style": "riddle",
+      "clue": "I hold the ship still, but I never sail."
+    },
+    {
+      "hide": "Hooked on the anchor by the back gate",
+      "answer": "barrel",
+      "style": "scrambled",
+      "clue": "Rain fills it, rum never did."
+    },
+    {
+      "hide": "Inside the rain barrel behind the shed",
+      "answer": "compass",
+      "style": "code",
+      "clue": "Crack the sailor's code."
+    },
+    {
+      "hide": "Under the compass drawn in chalk on the patio",
+      "answer": "sandpit",
+      "style": "map",
+      "clue": "Pace it out from the patio door.",
+      "steps": ["S2", "E4", "N1"]
+    },
+    {
+      "hide": "Buried in the sandpit",
+      "answer": "washing line",
+      "style": "rhyme",
+      "clue": "Shirts and sails hang out to dry,\nPegged up high against the sky."
+    },
+    {
+      "hide": "Pegged to the washing line",
+      "answer": "treehouse",
+      "style": "picture-word",
+      "clue": "tree + house"
+    }
+  ],
+  "prize": {
+    "line": "A chest of chocolate doubloons, and the title of Captain for a day.",
+    "hide": "In the treehouse chest"
+  },
+  "teams": ["Crew Anchor", "Crew Compass"]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isatimur.github.io/hunt-md/sitemap.xml

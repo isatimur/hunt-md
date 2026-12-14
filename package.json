@@ -1,0 +1,56 @@
+{
+  "name": "hunt-md",
+  "version": "0.1.0",
+  "description": "Give your agent a list of hiding places, get a printable treasure hunt. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "hunt-md": "cli/hunt-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "skill-kit check",
+    "print-check": "skill-kit print-check",
+    "site": "node scripts/build-site.mjs",
+    "og": "skill-kit og",
+    "shots": "skill-kit shots"
+  },
+  "devDependencies": {
+    "skill-kit": "github:isatimur/skill-kit#v1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "treasure-hunt",
+    "scavenger-hunt",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/hunt-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/hunt-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/hunt-md/issues"
+  },
+  "license": "MIT",
+  "skill-kit": {
+    "iconBg": "#ffd21f"
+  }
+}

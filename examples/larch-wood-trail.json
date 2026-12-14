@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/hunt-md/main/schema/hunt-md.schema.json",
+  "title": "Larch Wood Trail Hunt",
+  "theme": "outdoor",
+  "ages": "10-12",
+  "paper": "a4",
+  "lang": "en",
+  "host": "Ranger Bea",
+  "stops": [
+    {
+      "answer": "gate",
+      "style": "riddle",
+      "clue": "I swing both ways, but I am never a door."
+    },
+    {
+      "hide": "Tied to the kissing gate at the car park",
+      "answer": "oak",
+      "style": "rhyme",
+      "clue": "Broad and old and full of acorns,\nI was here before the horns."
+    },
+    {
+      "hide": "Wedged in the old oak by the stream",
+      "answer": "footbridge",
+      "style": "picture-word",
+      "clue": "foot + bridge"
+    },
+    {
+      "hide": "Under the footbridge, on the left post",
+      "answer": "bench",
+      "style": "code",
+      "clue": "Count the letters."
+    },
+    {
+      "hide": "Beneath the bench at the viewpoint",
+      "answer": "pond",
+      "style": "scrambled",
+      "clue": "Frogs love it."
+    },
+    {
+      "hide": "In the hollow log beside the pond",
+      "answer": "log pile",
+      "style": "map",
+      "clue": "Start at the hollow log.",
+      "steps": ["E5", "N2", "E3", "S1"]
+    },
+    {
+      "hide": "Under the sign at the log pile",
+      "answer": "cabin",
+      "style": "riddle",
+      "clue": "A small wooden house with a porch and a stove, but nobody sleeps in it."
+    }
+  ],
+  "prize": {
+    "line": "Hot chocolate and flapjacks for every walker.",
+    "hide": "In the ranger cabin porch box"
+  },
+  "teams": ["Foxes", "Owls"]
+}
